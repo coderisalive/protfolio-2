@@ -7,25 +7,25 @@ export const AchievementsSection = () => {
     <section id="achievements" className="space-y-8 scroll-mt-24">
       
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
-        <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block">Contests & Competitions</span>
-        <h2 className="text-3xl font-black text-slate-950 tracking-tight flex items-center mt-1">
-          <Trophy className="w-7 h-7 mr-2.5 text-slate-950" />
+      <div className="doom-divider pb-6">
+        <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest block">Contests & Competitions</span>
+        <h2 className="text-3xl font-display font-bold text-slate-100 tracking-tight flex items-center mt-1">
+          <Trophy className="w-7 h-7 mr-2.5 text-emerald-400" />
           Achievements & Competitive Coding
         </h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {achievementsData.map((item) => (
-          <div key={item.id} className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+          <div key={item.id} className="doom-card p-6 rounded-2xl space-y-3 group">
             <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">
                 {item.badge}
               </span>
-              <span className="text-xs font-semibold text-slate-500">{item.year}</span>
+              <span className="text-xs font-mono font-semibold text-emerald-400/80">{item.year}</span>
             </div>
-            <h3 className="text-lg font-extrabold text-slate-950">{item.title}</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
+            <h3 className="text-lg font-display font-bold text-slate-100 group-hover:text-emerald-300 transition-colors">{item.title}</h3>
+            <p className="text-xs text-slate-400 leading-relaxed">{item.description}</p>
           </div>
         ))}
       </div>

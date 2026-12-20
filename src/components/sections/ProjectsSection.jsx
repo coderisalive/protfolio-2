@@ -92,39 +92,39 @@ export const ProjectsSection = () => {
   return (
     <section id="projects" className="space-y-8 scroll-mt-24">
       
-      {/* MINIMAL SECTION HEADER */}
-      <div className="border-b border-slate-200/80 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* SECTION HEADER */}
+      <div className="doom-divider pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-bold tracking-widest text-indigo-600 uppercase block mb-1">
+          <span className="text-xs font-mono font-bold tracking-widest text-emerald-400 uppercase block mb-1">
             Portfolio Showcase
           </span>
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-3xl font-display font-bold text-slate-100 tracking-tight">
             Featured Projects ({filteredProjects.length})
           </h2>
-          <p className="text-slate-500 text-xs sm:text-sm mt-1">
+          <p className="text-slate-400 text-xs sm:text-sm mt-1">
             Projects ordered by complexity (Advanced → Intermediate → Basic). Click any card to open details modal.
           </p>
         </div>
 
-        <span className="hidden sm:inline-flex items-center text-xs font-medium text-slate-500 bg-slate-100/80 px-3 py-1 rounded-full shrink-0 border border-slate-200/60">
+        <span className="hidden sm:inline-flex items-center text-xs font-mono font-medium text-emerald-300/80 bg-emerald-500/10 px-3 py-1 rounded-full shrink-0 border border-emerald-500/25">
           Side Scroll Enabled →
         </span>
       </div>
 
-      {/* MINIMAL DUAL-LEVEL FILTER CONTROLS */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm space-y-3.5">
+      {/* DUAL-LEVEL FILTER CONTROLS */}
+      <div className="doom-card p-4 rounded-2xl space-y-3.5">
         
         {/* Row 1: Segmented Primary Type Tabs (All, Individual, Group) */}
-        <div className="flex items-center space-x-2 border-b border-slate-100 pb-3 overflow-x-auto">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2 shrink-0">Type:</span>
+        <div className="flex items-center space-x-2 border-b border-emerald-500/15 pb-3 overflow-x-auto no-scrollbar">
+          <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider mr-2 shrink-0">Type:</span>
           
-          <div className="bg-slate-100/90 p-1 rounded-xl flex items-center space-x-1 shrink-0">
+          <div className="bg-[#070d0a] border border-emerald-500/15 p-1 rounded-xl flex items-center space-x-1 shrink-0">
             <button
               onClick={() => handleGroupTabChange('all')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all whitespace-nowrap ${
                 projectGroupTab === 'all'
-                  ? 'bg-slate-950 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/60'
+                  ? 'bg-emerald-500 text-[#02120b] shadow-[0_0_16px_-4px_rgba(16,185,129,0.75)]'
+                  : 'text-slate-400 hover:text-emerald-200 hover:bg-emerald-500/10'
               }`}
             >
               All ({allProjectsData.length})
@@ -132,10 +132,10 @@ export const ProjectsSection = () => {
 
             <button
               onClick={() => handleGroupTabChange('individual')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all whitespace-nowrap ${
                 projectGroupTab === 'individual'
-                  ? 'bg-slate-950 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/60'
+                  ? 'bg-emerald-500 text-[#02120b] shadow-[0_0_16px_-4px_rgba(16,185,129,0.75)]'
+                  : 'text-slate-400 hover:text-emerald-200 hover:bg-emerald-500/10'
               }`}
             >
               Individual ({allProjectsData.filter((p) => !p.isGroup).length})
@@ -143,10 +143,10 @@ export const ProjectsSection = () => {
 
             <button
               onClick={() => handleGroupTabChange('group')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all whitespace-nowrap ${
                 projectGroupTab === 'group'
-                  ? 'bg-slate-950 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-950 hover:bg-slate-200/60'
+                  ? 'bg-emerald-500 text-[#02120b] shadow-[0_0_16px_-4px_rgba(16,185,129,0.75)]'
+                  : 'text-slate-400 hover:text-emerald-200 hover:bg-emerald-500/10'
               }`}
             >
               Group Projects ({allProjectsData.filter((p) => p.isGroup).length})
@@ -155,15 +155,15 @@ export const ProjectsSection = () => {
         </div>
 
         {/* Row 2: Secondary Category Filter Pills (Ordered: Advanced -> Intermediate -> Basic -> Hackathon) */}
-        <div className="flex items-center space-x-2 overflow-x-auto pt-0.5">
-          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2 shrink-0">Level:</span>
+        <div className="flex items-center space-x-2 overflow-x-auto pt-0.5 no-scrollbar">
+          <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider mr-2 shrink-0">Level:</span>
 
           <button
             onClick={() => setProjectLevelFilter('all')}
-            className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1 rounded-full text-xs font-mono font-semibold transition-all whitespace-nowrap border ${
               projectLevelFilter === 'all'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-slate-100/80 border border-slate-200/70 text-slate-700 hover:bg-slate-200/60'
+                ? 'bg-emerald-500 border-emerald-400 text-[#02120b] shadow-[0_0_16px_-4px_rgba(16,185,129,0.7)]'
+                : 'bg-[#09120e] border-emerald-500/20 text-slate-300 hover:border-emerald-400/50 hover:text-emerald-200'
             }`}
           >
             All Levels ({projectsByType.length})
@@ -172,12 +172,12 @@ export const ProjectsSection = () => {
           <button
             onClick={() => setProjectLevelFilter('Advanced')}
             disabled={advancedCount === 0}
-            className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1 rounded-full text-xs font-mono font-semibold transition-all whitespace-nowrap border ${
               projectLevelFilter === 'Advanced'
-                ? 'bg-red-600 text-white shadow-sm'
+                ? 'bg-emerald-400 border-emerald-300 text-[#02120b] shadow-[0_0_16px_-4px_rgba(52,211,153,0.75)]'
                 : advancedCount === 0
-                ? 'bg-slate-50 text-slate-300 border border-slate-100 cursor-not-allowed opacity-50'
-                : 'bg-red-50 border border-red-200/80 text-red-800 hover:bg-red-100/80'
+                ? 'bg-[#070d0a] text-slate-600 border-slate-800 cursor-not-allowed opacity-50'
+                : 'bg-emerald-950/60 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/20'
             }`}
           >
             Advanced ({advancedCount})
@@ -186,12 +186,12 @@ export const ProjectsSection = () => {
           <button
             onClick={() => setProjectLevelFilter('Intermediate')}
             disabled={intermediateCount === 0}
-            className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1 rounded-full text-xs font-mono font-semibold transition-all whitespace-nowrap border ${
               projectLevelFilter === 'Intermediate'
-                ? 'bg-amber-600 text-white shadow-sm'
+                ? 'bg-amber-400 border-amber-300 text-[#181002] shadow-[0_0_16px_-4px_rgba(251,191,36,0.65)]'
                 : intermediateCount === 0
-                ? 'bg-slate-50 text-slate-300 border border-slate-100 cursor-not-allowed opacity-50'
-                : 'bg-amber-50 border border-amber-200/80 text-amber-800 hover:bg-amber-100/80'
+                ? 'bg-[#070d0a] text-slate-600 border-slate-800 cursor-not-allowed opacity-50'
+                : 'bg-amber-500/10 border-amber-400/30 text-amber-300 hover:bg-amber-500/20'
             }`}
           >
             Intermediate ({intermediateCount})
@@ -200,12 +200,12 @@ export const ProjectsSection = () => {
           <button
             onClick={() => setProjectLevelFilter('Basic')}
             disabled={basicCount === 0}
-            className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1 rounded-full text-xs font-mono font-semibold transition-all whitespace-nowrap border ${
               projectLevelFilter === 'Basic'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'bg-teal-400 border-teal-300 text-[#021412] shadow-[0_0_16px_-4px_rgba(45,212,191,0.65)]'
                 : basicCount === 0
-                ? 'bg-slate-50 text-slate-300 border border-slate-100 cursor-not-allowed opacity-50'
-                : 'bg-emerald-50 border border-emerald-200/80 text-emerald-800 hover:bg-emerald-100/80'
+                ? 'bg-[#070d0a] text-slate-600 border-slate-800 cursor-not-allowed opacity-50'
+                : 'bg-teal-500/10 border-teal-400/30 text-teal-300 hover:bg-teal-500/20'
             }`}
           >
             Basic ({basicCount})
@@ -214,12 +214,12 @@ export const ProjectsSection = () => {
           <button
             onClick={() => setProjectLevelFilter('Hackathon')}
             disabled={hackathonCount === 0}
-            className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1 rounded-full text-xs font-mono font-semibold transition-all whitespace-nowrap border ${
               projectLevelFilter === 'Hackathon'
-                ? 'bg-purple-600 text-white shadow-sm'
+                ? 'bg-lime-400 border-lime-300 text-[#081502] shadow-[0_0_16px_-4px_rgba(163,230,53,0.65)]'
                 : hackathonCount === 0
-                ? 'bg-slate-50 text-slate-300 border border-slate-100 cursor-not-allowed opacity-50'
-                : 'bg-purple-50 border border-purple-200/80 text-purple-800 hover:bg-purple-100/80'
+                ? 'bg-[#070d0a] text-slate-600 border-slate-800 cursor-not-allowed opacity-50'
+                : 'bg-lime-500/10 border-lime-400/30 text-lime-300 hover:bg-lime-500/20'
             }`}
           >
             Hackathon ({hackathonCount})
@@ -235,31 +235,33 @@ export const ProjectsSection = () => {
             <div
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="w-[280px] sm:w-[320px] shrink-0 snap-start bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between cursor-pointer group relative overflow-hidden"
+              className="w-[280px] sm:w-[320px] shrink-0 snap-start doom-card rounded-2xl p-5 hover:-translate-y-1 flex flex-col justify-between cursor-pointer group relative overflow-hidden"
             >
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/45 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+
               <div className="space-y-3">
                 {/* Badges */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border ${
                       project.level === 'Advanced'
-                        ? 'bg-slate-950 text-white'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
                         : project.level === 'Intermediate'
-                        ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
-                        : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
+                        ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
+                        : 'bg-teal-500/15 text-teal-300 border-teal-400/30'
                     }`}
                   >
                     {project.level}
                   </span>
 
                   {project.isGroup && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 uppercase">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold text-slate-200 bg-slate-700/40 border border-slate-500/40 uppercase">
                       Group
                     </span>
                   )}
 
                   {project.isHackathon && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold text-purple-800 bg-purple-50 border border-purple-200/80 uppercase">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold text-lime-300 bg-lime-500/15 border border-lime-400/30 uppercase">
                       Hackathon
                     </span>
                   )}
@@ -267,10 +269,10 @@ export const ProjectsSection = () => {
 
                 {/* Title & Short Description */}
                 <div>
-                  <h4 className="text-base font-black text-slate-950 group-hover:text-indigo-600 transition-colors line-clamp-1">
+                  <h4 className="text-base font-display font-bold text-slate-100 group-hover:text-emerald-300 transition-colors line-clamp-1">
                     {project.name}
                   </h4>
-                  <p className="text-xs text-slate-600 leading-relaxed mt-1 line-clamp-2 font-normal">
+                  <p className="text-xs text-slate-400 leading-relaxed mt-1 line-clamp-2 font-normal">
                     {project.description}
                   </p>
                 </div>
@@ -278,12 +280,12 @@ export const ProjectsSection = () => {
                 {/* Tech Stack Tags */}
                 <div className="flex flex-wrap gap-1 pt-1">
                   {project.tech.slice(0, 3).map((t, idx) => (
-                    <span key={idx} className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200/50">
+                    <span key={idx} className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-[#080f0c] text-slate-300 border border-emerald-500/20">
                       {t}
                     </span>
                   ))}
                   {project.tech.length > 3 && (
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-50 text-slate-400">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[#080f0c] text-emerald-400/70 border border-emerald-500/10">
                       +{project.tech.length - 3}
                     </span>
                   )}
@@ -291,25 +293,25 @@ export const ProjectsSection = () => {
               </div>
 
               {/* Bottom Details CTA Trigger */}
-              <div className="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600 group-hover:text-indigo-700">
+              <div className="pt-3 mt-4 border-t border-emerald-500/15 flex items-center justify-between text-xs font-mono font-bold text-emerald-400 group-hover:text-emerald-300">
                 <span className="flex items-center">
                   View Project Details
                   <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono font-normal">Click Popup</span>
+                <span className="text-[10px] text-slate-500 font-mono font-normal">Open</span>
               </div>
             </div>
           ))}
         </HorizontalScroll>
       ) : (
-        <div className="bg-white p-8 rounded-2xl border border-slate-200/80 text-center max-w-md mx-auto shadow-sm">
-          <h4 className="text-sm font-bold text-slate-800">No projects match the selected filters</h4>
+        <div className="doom-card p-8 rounded-2xl text-center max-w-md mx-auto">
+          <h4 className="text-sm font-bold text-slate-200">No projects match the selected filters</h4>
           <button
             onClick={() => {
               setProjectGroupTab('all');
               setProjectLevelFilter('all');
             }}
-            className="mt-3 px-3.5 py-1.5 bg-slate-950 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 transition-colors"
+            className="mt-3 px-4 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-[#02120b] rounded-lg text-xs font-mono font-bold transition-colors"
           >
             Reset Filters
           </button>
@@ -320,17 +322,17 @@ export const ProjectsSection = () => {
       {selectedProject && createPortal(
         <div
           onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 sm:py-10 overflow-y-auto no-scrollbar animate-in fade-in duration-200"
+          className="fixed inset-0 z-[99999] bg-[#020503]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 sm:py-10 overflow-y-auto no-scrollbar"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-slate-200/90 shadow-2xl relative space-y-6 animate-in zoom-in-95 duration-200 my-auto max-h-[85vh] overflow-y-auto no-scrollbar"
+            className="bg-gradient-to-br from-[#0f1a15] to-[#060b08] rounded-3xl max-w-xl w-full p-6 sm:p-8 border border-emerald-500/35 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95),0_0_40px_-12px_rgba(16,185,129,0.4)] relative space-y-6 my-auto max-h-[85vh] overflow-y-auto no-scrollbar"
           >
             
             {/* Close Button */}
             <button
               onClick={() => setSelectedProject(null)}
-              className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-950 hover:text-white transition-colors"
+              className="absolute top-5 right-5 p-2 rounded-full bg-[#0a130f] border border-emerald-500/25 text-slate-400 hover:bg-emerald-500 hover:text-[#02120b] hover:border-emerald-400 transition-colors"
               aria-label="Close modal"
             >
               <X className="w-4 h-4" />
@@ -338,16 +340,16 @@ export const ProjectsSection = () => {
 
             {/* Modal Badges */}
             <div className="flex flex-wrap items-center gap-2 pr-10">
-              <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-950 text-white">
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                 {selectedProject.level}
               </span>
               {selectedProject.isGroup && (
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 uppercase">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-700/40 text-slate-200 border border-slate-500/40 uppercase">
                   Group Project
                 </span>
               )}
               {selectedProject.isHackathon && (
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200/80 uppercase">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-lime-500/15 text-lime-300 border border-lime-400/35 uppercase">
                   🏆 {selectedProject.hackathonName || 'Hackathon Winner'}
                 </span>
               )}
@@ -355,33 +357,33 @@ export const ProjectsSection = () => {
 
             {/* Project Title */}
             <div>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-100 tracking-tight">
                 {selectedProject.name}
               </h3>
             </div>
 
             {/* About Project */}
             <div className="space-y-1.5">
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center">
-                <BookOpen className="w-3.5 h-3.5 mr-1.5 text-indigo-600" />
+              <h4 className="text-xs font-mono font-bold text-emerald-400/85 uppercase tracking-widest flex items-center">
+                <BookOpen className="w-3.5 h-3.5 mr-1.5 text-emerald-400" />
                 About Project
               </h4>
-              <p className="text-sm text-slate-700 leading-relaxed font-normal bg-slate-50 p-4 rounded-xl border border-slate-100">
+              <p className="text-sm text-slate-300 leading-relaxed font-normal bg-[#070d0a] p-4 rounded-xl border border-emerald-500/20">
                 {selectedProject.description}
               </p>
             </div>
 
             {/* Kya Sikhne Ko Mila (Learnings & Key Highlights) */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center">
-                <Sparkles className="w-3.5 h-3.5 mr-1.5 text-amber-500" />
+              <h4 className="text-xs font-mono font-bold text-amber-300/90 uppercase tracking-widest flex items-center">
+                <Sparkles className="w-3.5 h-3.5 mr-1.5 text-amber-400" />
                 Kya Sikhne Ko Mila (Learnings & Features)
               </h4>
 
-              <div className="space-y-2 bg-amber-50/50 p-4 rounded-xl border border-amber-200/60 text-xs text-slate-800">
+              <div className="space-y-2 bg-amber-500/10 p-4 rounded-xl border border-amber-400/25 text-xs text-slate-300">
                 {selectedProject.journeyNote && (
-                  <p className="font-semibold text-slate-950 mb-1">
-                    💡 Core Learning: <span className="font-normal text-slate-700">{selectedProject.journeyNote}</span>
+                  <p className="font-semibold text-amber-200 mb-1">
+                    💡 Core Learning: <span className="font-normal text-slate-300">{selectedProject.journeyNote}</span>
                   </p>
                 )}
 
@@ -389,13 +391,13 @@ export const ProjectsSection = () => {
                   <div className="space-y-1.5 pt-1">
                     {selectedProject.highlights.map((h, idx) => (
                       <div key={idx} className="flex items-start space-x-2">
-                        <span className="text-amber-600 font-bold">•</span>
+                        <span className="text-amber-400 font-bold">▸</span>
                         <span className="leading-relaxed">{h}</span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-slate-600">
+                  <p className="text-slate-400">
                     Mastered layout architecture, state management, and real-time data handling through hands-on development.
                   </p>
                 )}
@@ -404,15 +406,15 @@ export const ProjectsSection = () => {
 
             {/* Tech Stack Used */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center">
-                <Code className="w-3.5 h-3.5 mr-1.5 text-emerald-600" />
+              <h4 className="text-xs font-mono font-bold text-emerald-400/85 uppercase tracking-widest flex items-center">
+                <Code className="w-3.5 h-3.5 mr-1.5 text-emerald-400" />
                 Tech Stack Used
               </h4>
               <div className="flex flex-wrap gap-1.5">
                 {selectedProject.tech.map((t, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200/60"
+                    className="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-[#080f0c] text-emerald-200 border border-emerald-500/22"
                   >
                     {t}
                   </span>
@@ -421,12 +423,12 @@ export const ProjectsSection = () => {
             </div>
 
             {/* Action Footer: Code & Site Links */}
-            <div className="pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="pt-4 border-t border-emerald-500/20 flex flex-col sm:flex-row items-center justify-between gap-3">
               <a
                 href={selectedProject.github}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-[#0d1813] hover:bg-[#14251d] border border-emerald-500/35 text-emerald-200 font-mono font-bold text-xs shadow-md transition-all"
               >
                 <Github className="w-4 h-4" />
                 <span>View Source Code</span>
@@ -437,13 +439,13 @@ export const ProjectsSection = () => {
                   href={selectedProject.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#02120b] font-mono font-bold text-xs shadow-[0_0_22px_-5px_rgba(16,185,129,0.75)] transition-all"
                 >
                   <span>Live Site Demo</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
               ) : (
-                <span className="text-xs text-slate-400 italic">No Live Demo Available</span>
+                <span className="text-xs font-mono text-slate-500 italic">No Live Demo Available</span>
               )}
             </div>
 
