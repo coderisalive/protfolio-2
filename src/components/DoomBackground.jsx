@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import doomHomeBg from '../assets/images/doom-home-bg.jpg';
+import doomBg2 from '../assets/images/doom-bg-2.jpg';
+import doomBg3 from '../assets/images/doom-bg-3.jpg';
+import doomBg4 from '../assets/images/doom-bg-4.jpg';
 
 const SCENES = [
   {
@@ -10,25 +13,25 @@ const SCENES = [
     alt: 'Doctor Doom mask under green hood',
   },
   {
-    src: '/doom/bg-2.jpg',
-    position: 'center 32%',
-    scale: 1.1,
-    brightness: 0.66,
-    alt: 'Doctor Doom emerald smoke',
+    src: doomBg2,
+    position: 'center 35%',
+    scale: 1.02,
+    brightness: 0.76,
+    alt: 'Doctor Doom holding Stormbreaker under lightning',
   },
   {
-    src: '/doom/bg-3.jpg',
+    src: doomBg3,
     position: 'center 42%',
-    scale: 1.12,
-    brightness: 0.66,
-    alt: 'Thor vs Doctor Doom',
+    scale: 1.02,
+    brightness: 0.72,
+    alt: 'Thor facing shattered emerald planet and Doom',
   },
   {
-    src: '/doom/bg-4.jpg',
-    position: 'center 28%',
-    scale: 1.1,
-    brightness: 0.62,
-    alt: 'Doomsday ensemble',
+    src: doomBg4,
+    position: 'center 25%',
+    scale: 1.02,
+    brightness: 0.7,
+    alt: 'Doomsday ensemble with Avengers emblem',
   },
 ];
 
@@ -48,6 +51,14 @@ const EMBERS = [
   { left: '18%', top: '40%', size: 2, duration: '22s', delay: '-7s', drift: '20px' },
   { left: '82%', top: '44%', size: 2, duration: '19s', delay: '-12s', drift: '-18px' },
 ];
+
+const smoothstep = (edge0, edge1, x) => {
+  const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+};
+
+// Crossfade width in normalized scroll progress (~7% of page height ≈ 1–2 scrolls)
+const HALF_FADE = 0.036;
 
 export const DoomBackground = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -80,19 +91,19 @@ export const DoomBackground = () => {
     };
   }, []);
 
-  // Map scroll progress (0..1) across all scenes
-  const scaled = scrollProgress * (SCENES.length - 1);
+  const slot = 1 / SCENES.length;
 
   return (
     <div
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-[#050806]"
       aria-hidden="true"
     >
-      {/* Scroll-crossfaded Doomsday artwork layers */}
+      {/* Layered scroll-triggered Doomsday wallpapers (smooth quick switch, zero dark dip) */}
       {SCENES.map((scene, idx) => {
-        const distance = Math.abs(scaled - idx);
-        const opacity = Math.max(0, 1 - distance);
-        const dynamicScale = scene.scale + Math.min(0.05, distance * 0.035);
+        const enterStart = idx * slot - HALF_FADE;
+        const enterEnd = idx * slot + HALF_FADE;
+        const opacity = idx === 0 ? 1 : smoothstep(enterStart, enterEnd, scrollProgress);
+        const dynamicScale = opacity < 1 ? scene.scale + 0.03 : scene.scale;
 
         return (
           <img
@@ -105,7 +116,8 @@ export const DoomBackground = () => {
               objectPosition: scene.position,
               transform: `scale(${dynamicScale})`,
               filter: `saturate(1.06) contrast(1.06) brightness(${scene.brightness})`,
-              transition: 'opacity 180ms linear',
+              transition:
+                'opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           />
         );
